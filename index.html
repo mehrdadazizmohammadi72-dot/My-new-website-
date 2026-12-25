@@ -2,327 +2,481 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NAVA Chat</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Tahoma, Arial, sans-serif;
-      background: #eef2f8;
-      color: #24304a;
-    }
-    .app {
-      max-width: 1100px;
-      height: 94vh;
-      min-height: 570px;
-      margin: 3vh auto;
-      background: white;
-      border-radius: 18px;
-      overflow: hidden;
-      display: flex;
-      box-shadow: 0 8px 35px #24304a18;
-    }
-    .sidebar {
-      width: 34%;
-      min-width: 240px;
-      border-left: 1px solid #e8edf5;
-      display: flex;
-      flex-direction: column;
-    }
-    .brand {
-      padding: 22px;
-      color: white;
-      background: linear-gradient(120deg,#13b9b0,#426de0,#8054ce);
-      font-size: 25px;
-      font-weight: bold;
-    }
-    .search {
-      margin: 14px;
-      padding: 12px;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      font-size: 14px;
-    }
-    .contact {
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      border-bottom: 1px solid #f0f2f7;
-    }
-    .contact:hover, .contact.active {
-      background: #eff8fa;
-    }
-    .avatar {
-      width: 43px;
-      height: 43px;
-      border-radius: 50%;
-      background: linear-gradient(135deg,#15b9b0,#7655ce);
-      color: white;
-      display: grid;
-      place-items: center;
-      font-weight: bold;
-      flex-shrink: 0;
-    }
-    .details { flex: 1; min-width: 0; }
-    .details strong { display: block; }
-    .details small { color: #8792a6; }
-    .online {
-      color: #13a58d;
-      font-size: 11px;
-    }
-    .chat {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-    .chat-header {
-      padding: 17px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 1px solid #edf0f5;
-    }
-    .chat-header .details { flex: 1; }
-    .actions button {
-      border: 0;
-      background: #f0f5fb;
-      border-radius: 10px;
-      padding: 10px;
-      margin-right: 4px;
-      cursor: pointer;
-      font-size: 17px;
-    }
-    .messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 22px;
-      background: #f7f9fc;
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-    }
-    .message {
-      max-width: 75%;
-      padding: 12px 15px;
-      border-radius: 15px;
-      background: white;
-      align-self: flex-start;
-      box-shadow: 0 2px 6px #00000008;
-      line-height: 1.8;
-      overflow-wrap: anywhere;
-    }
-    .message.mine {
-      align-self: flex-end;
-      background: #e0f6f1;
-    }
-    .message small {
-      display: block;
-      color: #8792a6;
-      font-size: 10px;
-      text-align: left;
-    }
-    .composer {
-      padding: 14px;
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      border-top: 1px solid #edf0f5;
-    }
-    .composer input {
-      flex: 1;
-      min-width: 0;
-      padding: 13px;
-      border: 1px solid #dfe5ee;
-      border-radius: 12px;
-      font-size: 15px;
-      outline-color: #16b9b0;
-    }
-    button.send {
-      background: linear-gradient(120deg,#12b9ae,#5968df);
-      color: white;
-      border: 0;
-      border-radius: 12px;
-      padding: 13px 18px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    button:focus, input:focus {
-      outline: 3px solid #9de7df;
-      outline-offset: 2px;
-    }
-    .notice {
-      padding: 8px;
-      text-align: center;
-      font-size: 11px;
-      color: #8490a3;
-      background: #fff;
-    }
-    @media(max-width:650px) {
-      .app { height: 100dvh; min-height: 0; margin: 0; border-radius: 0; }
-      .sidebar { width: 76px; min-width: 76px; }
-      .brand { padding: 18px 5px; text-align: center; font-size: 18px; }
-      .search { display: none; }
-      .contact { padding: 12px 15px; }
-      .contact .details { display: none; }
-      .contact .avatar { width: 42px; height: 42px; }
-      .chat-header { padding: 12px 8px; }
-      .actions button { padding: 8px 6px; }
-      .messages { padding: 12px; }
-      .message { max-width: 90%; }
-      .composer { padding: 9px; }
-      button.send { padding: 12px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16b9b0">
+<title>NAVA | ناوا</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:#f3f6fb;
+  color:#26334a;
+}
+header{
+  background:linear-gradient(120deg,#13b9b0,#426de0,#8054ce);
+  color:white;
+  padding:18px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{font-size:27px;font-weight:bold}
+header small{display:block;font-size:12px;margin-top:5px}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.layout{max-width:1100px;margin:auto;padding:18px}
+nav{
+  display:flex;flex-wrap:wrap;gap:8px;
+  background:white;padding:12px;border-radius:14px;
+  margin-bottom:18px;
+}
+nav button,.action{
+  border:0;border-radius:10px;padding:11px 15px;
+  background:#edf2fa;color:#34415a;
+}
+nav button.active,.primary{
+  color:white;
+  background:linear-gradient(120deg,#13b9b0,#5968df);
+}
+.page{display:none}
+.page.active{display:block}
+.card{
+  background:white;padding:19px;border-radius:16px;
+  margin-bottom:15px;box-shadow:0 3px 14px #25334a0c;
+}
+h2{font-size:21px;margin-top:0}
+h3{font-size:17px}
+.muted{color:#8792a6;font-size:13px;line-height:1.8}
+.grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.module{
+  background:white;border-radius:16px;padding:20px;
+  text-align:right;border:1px solid #e8edf5;
+  min-height:115px;color:#29364d;
+}
+.module span{font-size:25px;display:block;margin-bottom:12px}
+.field{
+  width:100%;padding:13px;border:1px solid #dfe5ee;
+  border-radius:11px;margin:8px 0;background:white;
+}
+textarea.field{min-height:90px;resize:vertical}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.avatar{
+  width:43px;height:43px;flex-shrink:0;
+  border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(130deg,#13b9b0,#8054ce);
+  color:white;font-weight:bold;
+}
+.post-head{display:flex;align-items:center;gap:10px}
+.post{line-height:1.9;overflow-wrap:anywhere}
+.post-actions{display:flex;gap:8px;margin-top:12px}
+.post-actions button{
+  border:0;background:#f0f4fa;padding:9px 13px;
+  border-radius:9px;color:#42516b;
+}
+.contact{
+  display:flex;align-items:center;gap:11px;
+  padding:12px 4px;border-bottom:1px solid #edf0f5;
+}
+.contact-info{flex:1;min-width:0}
+.chat-window{
+  background:#f5f8fc;border-radius:13px;padding:14px;
+  min-height:210px;max-height:350px;overflow:auto;
+  display:flex;flex-direction:column;gap:10px;
+}
+.bubble{
+  background:white;padding:11px 14px;border-radius:13px;
+  max-width:85%;align-self:flex-start;overflow-wrap:anywhere;
+}
+.bubble.mine{background:#dff5ef;align-self:flex-end}
+.bubble small{display:block;color:#8792a6;font-size:10px}
+.status{color:#12a48c;font-size:12px}
+button:focus,input:focus,textarea:focus{
+  outline:3px solid #9de7df;outline-offset:2px;
+}
+footer{text-align:center;color:#8792a6;padding:20px;font-size:12px}
+@media(max-width:600px){
+  .layout{padding:10px}
+  .grid{grid-template-columns:1fr 1fr;gap:9px}
+  .module{padding:14px;min-height:105px;font-size:13px}
+  nav{gap:6px;padding:8px}
+  nav button{padding:10px;font-size:12px}
+}
+</style>
 </head>
+
 <body>
-  <main class="app">
-    <aside class="sidebar" aria-label="فهرست گفتگوها">
-      <div class="brand">NAVA 💙</div>
-      <input class="search" id="search" placeholder="جستجوی گفتگو..." aria-label="جستجوی گفتگو">
-      <div id="contacts">
-        <div class="contact active" data-chat="1" role="button" tabindex="0">
-          <div class="avatar">م</div>
-          <div class="details">
-            <strong>مریم</strong>
-            <small>سلام، خوبی؟</small>
-            <span class="online">● آنلاین</span>
-          </div>
-        </div>
-        <div class="contact" data-chat="2" role="button" tabindex="0">
-          <div class="avatar">ع</div>
-          <div class="details">
-            <strong>علی</strong>
-            <small>پیام صوتی</small>
-            <span class="online">● آنلاین</span>
-          </div>
-        </div>
-        <div class="contact" data-chat="3" role="button" tabindex="0">
-          <div class="avatar">ن</div>
-          <div class="details">
-            <strong>گروه دوستان ناوا</strong>
-            <small>به گروه خوش آمدید</small>
-            <small>گروهی</small>
-          </div>
-        </div>
+
+<header>
+  <div>
+    <div class="logo">NAVA 💙</div>
+    <small>ارتباطی برای همه، بدون محدودیت</small>
+  </div>
+  <div>نسخه آزمایشی</div>
+</header>
+
+<main class="layout">
+
+<nav aria-label="منوی اصلی">
+  <button class="active" data-page="home">خانه</button>
+  <button data-page="social">شبکه اجتماعی</button>
+  <button data-page="chat">چت</button>
+  <button data-page="profile">پروفایل</button>
+  <button data-page="support">حامی باش</button>
+  <button data-page="access">دسترس‌پذیری</button>
+  <button data-page="ai">NAVA AI</button>
+</nav>
+
+<!-- HOME -->
+<section class="page active" id="home">
+  <div class="card">
+    <h2>به ناوا خوش آمدی 🌍</h2>
+    <p class="muted">
+      ناوا فضایی برای ارتباط، دوستی، همدلی و دسترسی برابر همه انسان‌هاست.
+    </p>
+  </div>
+
+  <h2>امکانات ناوا</h2>
+  <div class="grid">
+    <button class="module" onclick="go('social')">
+      <span>🌐</span>شبکه اجتماعی
+    </button>
+    <button class="module" onclick="go('chat')">
+      <span>💬</span>گفت‌وگو و چت
+    </button>
+    <button class="module" onclick="go('profile')">
+      <span>👤</span>پروفایل
+    </button>
+    <button class="module" onclick="go('support')">
+      <span>🤝</span>حامی باش
+    </button>
+    <button class="module" onclick="go('access')">
+      <span>♿</span>ابزارهای دسترس‌پذیری
+    </button>
+    <button class="module" onclick="go('ai')">
+      <span>✨</span>NAVA AI
+    </button>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section class="page" id="social">
+  <div class="card">
+    <h2>شبکه اجتماعی ناوا 🌐</h2>
+    <p class="muted">ایده‌ها، تجربه‌ها و لحظه‌هایت را با دیگران به اشتراک بگذار.</p>
+    <textarea id="postText" class="field"
+      placeholder="چه چیزی می‌خواهی با دیگران به اشتراک بگذاری؟"
+      aria-label="متن پست"></textarea>
+    <div class="row">
+      <button class="action primary" onclick="addPost()">انتشار پست</button>
+      <span class="muted">نسخه آزمایشی: انتشار محلی</span>
+    </div>
+  </div>
+
+  <div id="feed">
+    <article class="card post">
+      <div class="post-head">
+        <div class="avatar">ن</div>
+        <div><strong>ناوا</strong><div class="muted">پیام خوش‌آمدگویی</div></div>
       </div>
-    </aside>
-
-    <section class="chat" aria-label="گفتگو">
-      <header class="chat-header">
-        <div class="avatar" id="chatAvatar">م</div>
-        <div class="details">
-          <strong id="chatName">مریم</strong>
-          <small id="chatStatus" class="online">● آنلاین</small>
-        </div>
-        <div class="actions">
-          <button type="button" aria-label="تماس صوتی" onclick="alert('تماس صوتی در مرحله بعد فعال می‌شود.')">📞</button>
-          <button type="button" aria-label="تماس تصویری" onclick="alert('تماس تصویری در مرحله بعد فعال می‌شود.')">📹</button>
-        </div>
-      </header>
-
-      <div class="messages" id="messages" aria-live="polite">
-        <div class="message">سلام! به گفت‌وگوی ناوا خوش آمدی.</div>
-        <div class="message mine">سلام، ممنونم. خوشحالم اینجا هستم.</div>
+      <p>به جامعه ناوا خوش آمدید. اینجا همه می‌توانند با هم ارتباط برقرار کنند. 💙</p>
+      <div class="post-actions">
+        <button onclick="likePost(this)">♡ پسندیدن</button>
+        <button onclick="commentPost(this)">نظر دادن</button>
       </div>
+    </article>
+  </div>
+</section>
 
-      <div class="notice">
-        نسخه آزمایشی NAVA Chat
+<!-- CHAT -->
+<section class="page" id="chat">
+  <div class="card">
+    <h2>چت ناوا 💬</h2>
+    <p class="muted">
+      مخاطبان گوشی را با اجازه خودت انتخاب کن یا یک گفت‌وگوی آزمایشی بساز.
+    </p>
+    <button class="action primary" onclick="loadContacts()">
+      📱 دسترسی به مخاطبین گوشی
+    </button>
+    <p class="muted" id="contactMessage" aria-live="polite">
+      مخاطبین فقط پس از اجازه تو قابل انتخاب هستند.
+    </p>
+    <div id="contactList"></div>
+  </div>
+
+  <div class="card">
+    <h3>گفت‌وگوها</h3>
+    <div id="chatList">
+      <div class="contact">
+        <div class="avatar">ن</div>
+        <div class="contact-info">
+          <strong>گروه دوستان ناوا</strong>
+          <div class="muted">گفت‌وگوی گروهی آزمایشی</div>
+        </div>
+        <button class="action" onclick="openChat('گروه دوستان ناوا')">ورود</button>
       </div>
+    </div>
+  </div>
 
-      <form class="composer" id="messageForm">
-        <button type="button" aria-label="ارسال عکس" onclick="alert('ارسال عکس در مرحله بعد فعال می‌شود.')">📎</button>
-        <input id="messageInput" type="text" placeholder="پیام خود را بنویس..." autocomplete="off" aria-label="متن پیام">
-        <button class="send" type="submit">ارسال</button>
-      </form>
-    </section>
-  </main>
+  <div class="card" id="chatBox" hidden>
+    <div class="row">
+      <h3 id="chatTitle" style="flex:1">گفت‌وگو</h3>
+      <button class="action" onclick="closeChat()">بازگشت</button>
+    </div>
+    <div class="chat-window" id="messages" aria-live="polite"></div>
+    <form class="row" onsubmit="sendMessage(event)">
+      <input class="field" id="messageInput"
+        placeholder="پیام خود را بنویس..."
+        aria-label="متن پیام" required>
+      <button class="action primary" type="submit">ارسال</button>
+    </form>
+  </div>
+</section>
 
-  <script>
-    const chats = {
-      1: {name:"مریم", avatar:"م", status:"● آنلاین"},
-      2: {name:"علی", avatar:"ع", status:"● آنلاین"},
-      3: {name:"گروه دوستان ناوا", avatar:"ن", status:"گفت‌وگوی گروهی"}
-    };
+<!-- PROFILE -->
+<section class="page" id="profile">
+  <div class="card">
+    <h2>پروفایل من 👤</h2>
+    <div class="avatar">ن</div>
+    <input class="field" id="userName" placeholder="نام و نام خانوادگی">
+    <input class="field" id="userBio" placeholder="درباره من">
+    <button class="action primary" onclick="saveProfile()">ذخیره پروفایل</button>
+    <p class="muted" id="profileMessage"></p>
+  </div>
+</section>
 
-    let currentChat = "1";
-    const savedMessages = {
-      1: [],
-      2: [],
-      3: []
-    };
+<!-- SUPPORT -->
+<section class="page" id="support">
+  <div class="card">
+    <h2>حامی باش 🤝</h2>
+    <p>در ناوا می‌توانی به دیگران کمک کنی یا از جامعه درخواست کمک داشته باشی.</p>
+    <button class="action primary" onclick="alert('ثبت درخواست کمک در مرحله توسعه قرار دارد.')">درخواست کمک</button>
+    <button class="action" onclick="alert('بخش داوطلبان در مرحله توسعه قرار دارد.')">داوطلب کمک می‌شوم</button>
+  </div>
+</section>
 
-    const messages = document.getElementById("messages");
+<!-- ACCESSIBILITY -->
+<section class="page" id="access">
+  <div class="card">
+    <h2>ابزارهای دسترس‌پذیری ♿</h2>
+    <p>امکانات ویژه ناشنوایان، نابینایان و افراد دارای محدودیت حرکتی در این قسمت توسعه داده می‌شود.</p>
+    <p class="muted">هدف ناوا دسترسی برابر و تجربه قابل شخصی‌سازی برای همه است.</p>
+  </div>
+</section>
 
-    function showMessages() {
-      messages.innerHTML = "";
-      savedMessages[currentChat].forEach(item => {
-        const bubble = document.createElement("div");
-        bubble.className = "message mine";
-        bubble.textContent = item.text;
+<!-- AI -->
+<section class="page" id="ai">
+  <div class="card">
+    <h2>NAVA AI ✨</h2>
+    <p>دستیار هوشمند ناوا برای کمک به کاربران.</p>
+    <p class="muted">تنظیم صدای دلخواه، سرعت و لحن گفتار در مراحل بعد اضافه می‌شود.</p>
+  </div>
+</section>
 
-        const time = document.createElement("small");
-        time.textContent = item.time;
-        bubble.appendChild(time);
+</main>
 
-        messages.appendChild(bubble);
-      });
-      messages.scrollTop = messages.scrollHeight;
+<footer>
+  NAVA — ارتباط برای همه 💙
+</footer>
+
+<script>
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>{
+    b.classList.toggle('active',b.dataset.page===page);
+  });
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll('nav button').forEach(button=>{
+  button.addEventListener('click',()=>go(button.dataset.page));
+});
+
+// Social posts
+function addPost(){
+  const input=document.getElementById('postText');
+  const value=input.value.trim();
+  if(!value)return;
+
+  const article=document.createElement('article');
+  article.className='card post';
+
+  const head=document.createElement('div');
+  head.className='post-head';
+  head.innerHTML='<div class="avatar">ش</div><strong>کاربر ناوا</strong>';
+
+  const text=document.createElement('p');
+  text.textContent=value;
+
+  const actions=document.createElement('div');
+  actions.className='post-actions';
+
+  const like=document.createElement('button');
+  like.textContent='♡ پسندیدن';
+  like.onclick=()=>likePost(like);
+
+  const comment=document.createElement('button');
+  comment.textContent='نظر دادن';
+  comment.onclick=()=>commentPost(comment);
+
+  actions.append(like,comment);
+  article.append(head,text,actions);
+
+  document.getElementById('feed').prepend(article);
+  input.value='';
+}
+
+function likePost(button){
+  button.textContent=button.textContent.includes('♡')
+    ? '♥ پسندیده شد' : '♡ پسندیدن';
+}
+
+function commentPost(button){
+  const value=prompt('نظر خود را بنویس:');
+  if(value && value.trim()){
+    const p=document.createElement('p');
+    p.className='muted';
+    p.textContent='نظر: '+value.trim();
+    button.parentElement.after(p);
+  }
+}
+
+// Contact picker
+async function loadContacts(){
+  const message=document.getElementById('contactMessage');
+  const list=document.getElementById('contactList');
+
+  if(!('contacts' in navigator) ||
+     !navigator.contacts.select){
+    message.textContent=
+      'مرورگر فعلی انتخاب مخاطبین را پشتیبانی نمی‌کند. برای همگام‌سازی کامل، نسخه اندروید ناوا را توسعه می‌دهیم.';
+    return;
+  }
+
+  try{
+    const contacts=await navigator.contacts.select(
+      ['name','tel'],{multiple:true}
+    );
+
+    list.innerHTML='';
+
+    if(!contacts.length){
+      message.textContent='مخاطبی انتخاب نشد.';
+      return;
     }
 
-    function openChat(id) {
-      currentChat = id;
-      const chat = chats[id];
-      document.getElementById("chatName").textContent = chat.name;
-      document.getElementById("chatAvatar").textContent = chat.avatar;
-      document.getElementById("chatStatus").textContent = chat.status;
+    contacts.forEach(contact=>{
+      const name=(contact.name && contact.name[0]) || 'بدون نام';
+      const phone=(contact.tel && contact.tel[0]) || '';
 
-      document.querySelectorAll(".contact").forEach(item => {
-        item.classList.toggle("active", item.dataset.chat === id);
-      });
-      showMessages();
-    }
+      const row=document.createElement('div');
+      row.className='contact';
 
-    document.querySelectorAll(".contact").forEach(item => {
-      item.addEventListener("click", () => openChat(item.dataset.chat));
-      item.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          openChat(item.dataset.chat);
-        }
-      });
+      const avatar=document.createElement('div');
+      avatar.className='avatar';
+      avatar.textContent=name.charAt(0);
+
+      const info=document.createElement('div');
+      info.className='contact-info';
+
+      const strong=document.createElement('strong');
+      strong.textContent=name;
+
+      const small=document.createElement('div');
+      small.className='muted';
+      small.textContent=phone;
+
+      const button=document.createElement('button');
+      button.className='action';
+      button.textContent='شروع گفتگو';
+      button.onclick=()=>openChat(name);
+
+      info.append(strong,small);
+      row.append(avatar,info,button);
+      list.append(row);
     });
 
-    document.getElementById("messageForm").addEventListener("submit", event => {
-      event.preventDefault();
-      const input = document.getElementById("messageInput");
-      const text = input.value.trim();
+    message.textContent=
+      contacts.length+' مخاطب انتخاب شد. برای شروع ارتباط واقعی، عضویت و سرور ناوا باید تکمیل شود.';
 
-      if (!text) return;
+  }catch(error){
+    message.textContent='انتخاب مخاطبین انجام نشد یا لغو شد.';
+  }
+}
 
-      savedMessages[currentChat].push({
-        text: text,
-        time: new Date().toLocaleTimeString("fa-IR", {
-          hour: "2-digit",
-          minute: "2-digit"
-        })
-      });
+// Demo chat
+let activeChat='';
+const chatMessages={};
 
-      input.value = "";
-      showMessages();
-    });
+function openChat(name){
+  activeChat=name;
+  if(!chatMessages[name])chatMessages[name]=[];
 
-    document.getElementById("search").addEventListener("input", event => {
-      const term = event.target.value.trim();
-      document.querySelectorAll(".contact").forEach(item => {
-        item.style.display =
-          item.innerText.includes(term) ? "flex" : "none";
-      });
-    });
-  </script>
+  document.getElementById('chatBox').hidden=false;
+  document.getElementById('chatTitle').textContent=name;
+  renderMessages();
+  document.getElementById('chatBox').scrollIntoView({behavior:'smooth'});
+}
+
+function closeChat(){
+  document.getElementById('chatBox').hidden=true;
+  activeChat='';
+}
+
+function renderMessages(){
+  const box=document.getElementById('messages');
+  box.innerHTML='';
+
+  (chatMessages[activeChat]||[]).forEach(item=>{
+    const bubble=document.createElement('div');
+    bubble.className='bubble mine';
+    bubble.textContent=item.text;
+
+    const time=document.createElement('small');
+    time.textContent=item.time;
+    bubble.append(time);
+    box.append(bubble);
+  });
+
+  box.scrollTop=box.scrollHeight;
+}
+
+function sendMessage(event){
+  event.preventDefault();
+  const input=document.getElementById('messageInput');
+  const value=input.value.trim();
+  if(!value || !activeChat)return;
+
+  chatMessages[activeChat].push({
+    text:value,
+    time:new Date().toLocaleTimeString('fa-IR',{
+      hour:'2-digit',minute:'2-digit'
+    })
+  });
+
+  input.value='';
+  renderMessages();
+}
+
+// Profile
+function saveProfile(){
+  const name=document.getElementById('userName').value.trim();
+  const bio=document.getElementById('userBio').value.trim();
+
+  try{
+    localStorage.setItem('navaProfile',JSON.stringify({name,bio}));
+    document.getElementById('profileMessage').textContent='پروفایل آزمایشی ذخیره شد.';
+  }catch(error){
+    document.getElementById('profileMessage').textContent='ذخیره‌سازی در این مرورگر ممکن نیست.';
+  }
+}
+</script>
+
 </body>
 </html>
